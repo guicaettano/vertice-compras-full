@@ -1,0 +1,11 @@
+{
+  "POST /fornecedores": {"nome": "Distribuidora Vale", "codigo_interno": "VALE", "ativo": true},
+  "POST /cotacoes/{quote_id}/mapeamento": {
+    "colunas": {"codigo": 0, "descricao": 1, "unidade": 2, "quantidade": 3, "preco_unitario": 4},
+    "primeiras_linhas": 1,
+    "termos": {"moeda": "BRL", "frete_rateado": "0.00", "preco_inclui_impostos": true, "desconto": "0.00"}
+  },
+  "POST /matching/{match_id}/revisar": {"decisao": "aprovar", "revisado_por": "compras", "nota": "Mesmo código do fabricante e especificação conferida"},
+  "POST /itens-canonicos": {"item_id": "<ID da oferta>", "usuario": "compras"},
+  "POST /itens-canonicos/{target}/fundir": {"origem_id": "<ID do item duplicado>", "usuario": "compras", "justificativa": "Referência e apresentação conferidas"}
+}

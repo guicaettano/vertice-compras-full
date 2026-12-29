@@ -1,0 +1,39 @@
+.page { --gutter:clamp(20px,5vw,96px); --pad:clamp(17px,4.3vw,68px); --rule:#d9d6d1; margin:0; padding:0; width:100%; max-width:none; color:#292924; background:#f7f7f1; font-family:"Plus Jakarta Sans Variable",Arial,sans-serif; }
+.page [id] { scroll-margin-top:82px; }
+.header,.heroFrame,.frame { max-width:1726px; width:calc(100% - 2 * var(--gutter)); margin-inline:auto; }
+.header { position:fixed; inset:0 0 auto; z-index:9; min-height:72px; display:flex; align-items:center; gap:clamp(15px,3vw,52px); padding:10px var(--pad); background:#24241c42; backdrop-filter:blur(12px); color:white; border:1px solid #ffffff50; border-top:0; }
+.header[data-solid=true] { background:#f7f7f1f5; color:#2c3029; border-color:var(--rule); }
+.brand {display:inline-flex; align-items:center; gap:6px; font-size:1.42rem; letter-spacing:-.07em; font-weight:750; white-space:nowrap;}
+.brand span {font-weight:450;}.brand svg {margin-right:3px;}
+.links {margin-left:auto; display:flex; gap:28px; font-size:1rem;}
+.links a:hover,.mobile a:hover {text-decoration:underline;}
+.action { display:inline-flex; align-items:center; justify-content:center; width:fit-content; padding:11px 22px; line-height:1.2; font-size:1rem; border:1px solid currentColor; border-radius:10px; background:#ffffff15; transition:background .2s,color .2s; }
+.action:hover {background:white;color:#252720;}
+.toggle,.mobile {display:none;}
+.hero { color:white; background:linear-gradient(90deg,#111711cd 0%,#1b1b16a8 42%,#29281c26 100%),url('/estoque-motopecas.webp') center 48% / cover no-repeat; }
+.heroFrame,.frame {border-inline:1px solid var(--rule);}
+.heroFrame {min-height:100dvh; display:flex; flex-direction:column; border-color:#ffffff50; padding:72px 0 max(2rem,env(safe-area-inset-bottom));}
+.greeting {border-bottom:1px solid #ffffff52; padding:clamp(15px,2vh,28px) var(--pad); font-size:1rem;}
+.heroCopy {margin-block:auto; padding:clamp(22px,3.5vh,42px) var(--pad);}
+.heroCopy h1 {font-size:clamp(2.5rem,5.1vw,4.5rem); font-weight:450; line-height:1.045; letter-spacing:-.055em; }
+.heroCopy p {margin:clamp(18px,3vh,32px) 0; padding-block:clamp(14px,2.4vh,26px); max-width:43ch; border-block:1px solid #ffffff65; font-size:clamp(1.05rem,1.65vw,1.5rem); line-height:1.35;}
+.intro {padding:clamp(65px,10vw,155px) var(--pad); border-bottom:1px solid var(--rule);}
+.intro h2,.process h2,.footer h2 {font-weight:470; letter-spacing:-.057em; line-height:1.12; font-size:clamp(2.05rem,4.1vw,4.6rem);}
+.intro h2 {max-width:30ch;}.intro span {color:#73736a;}
+.process {display:grid;grid-template-columns:.85fr 1.15fr; padding:clamp(50px,7vw,105px) var(--pad); gap:clamp(22px,5vw,80px);}
+.processNav {position:sticky;top:110px;align-self:start;}
+.processNav nav {display:grid;margin-top:30px;max-width:260px;}
+.processNav a {display:flex;gap:20px;padding:13px 0;border-bottom:1px solid var(--rule);color:#626259;font-size:1rem;}
+.processNav a[aria-current=step] {color:#171e18;font-weight:750;}.sheet small {font: .8rem/1.5 ui-monospace,Consolas,monospace;}
+.stage + .stage {margin-top:clamp(48px,8vw,130px);}
+.stage h3 {font-size:clamp(1.55rem,2.4vw,2.4rem);line-height:1.15;letter-spacing:-.05em;margin:22px 0 10px;}
+.stage p {font-size:1.05rem;line-height:1.55;max-width:52ch;}
+.preview {padding:clamp(16px,3.7vw,65px);background:#dce2d2;}.stage:nth-child(2) .preview {background:#dcdedc;}.stage:nth-child(3) .preview {background:#e7decc;}
+.sheet {background:#fffef9;padding:clamp(15px,2vw,34px);box-shadow:0 8px 26px #26302512;}
+.sheetHeader {display:flex;align-items:center;gap:9px; font-weight:650;letter-spacing:-.03em;font-size:1.05rem;}
+.sheet small {display:block;color:#66685f;margin:4px 0;}.sheetRow {display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:12px 0;font-size:.9rem;}.sheetRow:first-of-type {margin-top:12px;}.sheetRow strong {white-space:nowrap;}
+.footer {padding:clamp(50px,8vw,122px) var(--pad);background:linear-gradient(90deg,#151913de,#26261ba6),url('/estoque-motopecas.webp') center 75% / cover;color:white;}
+.footer h2 {margin:24px 0;}.page :focus-visible {outline:3px solid currentColor;outline-offset:3px;}
+@media(max-width:760px){.header {gap:10px; min-height:65px;padding-inline:12px;}.header .action {margin-left:auto;font-size:.85rem;padding:9px 10px;}.brand {font-size:1.09rem;}.brand svg {width:20px;}.links {display:none;}.toggle {display:grid;place-items:center;width:36px;height:40px;}.mobile {position:absolute;display:grid;inset:100% -1px auto;background:#f7f7f1;color:#292924;border:1px solid var(--rule);}.mobile a {padding:15px;}.heroFrame {padding-top:65px;}.hero {background-position:center,62% center;}.process {grid-template-columns:1fr;}.processNav {position:static;}.processNav nav {display:flex;flex-wrap:wrap;gap:15px;max-width:none;}.processNav a {gap:5px;font-size:.9rem;}.preview {padding:12px;}.intro h2 {font-size:2rem;}}
+@media(max-width:390px){.brand span{display:none;}}
+@media(prefers-reduced-motion:reduce){.action {transition:none;}}

@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PROCUREMENT_DATA_DIR: /app/data
+      PROCUREMENT_EMBEDDINGS: ${PROCUREMENT_EMBEDDINGS:-false}
+      PROCUREMENT_LLM_URL: ${PROCUREMENT_LLM_URL:-}
+      PROCUREMENT_LLM_MODEL: ${PROCUREMENT_LLM_MODEL:-}
+      PROCUREMENT_LLM_API_KEY: ${PROCUREMENT_LLM_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+

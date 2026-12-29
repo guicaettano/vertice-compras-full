@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142923">
+  <title>Agente de cotação · Vértice Compras</title>
+  <link rel="stylesheet" href="/painel-assets/painel.css">
+  <link rel="stylesheet" href="/painel-assets/reposicoes.css">
+  <script type="module" src="/painel-assets/reposicoes.js"></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="/reposicoes">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#layers"></use></svg></span>
+      Vértice Compras
+    </a>
+    <a class="text-button" href="/">Painel de cotações</a>
+  </header>
+  <main id="conteudo" class="workspace replenishment">
+    <header class="page-heading">
+      <div>
+        <h1>Agente de cotação</h1>
+        <p>Acompanhe as respostas dos fornecedores e a proposta que o agente monta para cada loja.</p>
+      </div>
+      <a class="button secondary" href="http://127.0.0.1:3000/compras">Estoque e compras</a>
+    </header>
+    <p class="message" id="status" role="status" hidden></p>
+    <div class="replenishment-grid">
+      <aside class="stack" aria-label="Solicitações de reposição">
+        <details class="card" id="new-request">
+          <summary class="card-head">Nova solicitação</summary>
+          <form id="request-form" class="fields">
+            <label class="field">Loja<input name="loja" maxlength="150" required></label>
+            <label class="field">Registrado por<input name="autor" maxlength="150" required></label>
+            <label class="field">Lista de peças
+              <small>Uma peça por linha, com a quantidade antes da descrição. Informe a referência e a marca ou o EAN.</small>
+              <textarea name="lista" rows="5" maxlength="100000" placeholder="2 Cabo de vela Uno Fire Bosch FX-20" required></textarea>
+            </label>
+            <label class="field">Observações da loja
+              <textarea name="nota" rows="2" maxlength="4000" placeholder="Ex.: precisa chegar até sexta"></textarea>
+            </label>
+            <button class="button primary" type="submit">Registrar solicitação</button>
+            <p class="message" role="status" hidden></p>
+          </form>
+        </details>
+        <details class="card" id="supplier-register">
+          <summary class="card-head">Cadastrar fornecedor</summary>
+          <form id="supplier-form" class="fields">
+            <label class="field">Nome do fornecedor<input name="nome" maxlength="150" required></label>
+            <label class="field">CNPJ
+              <small>Confira o CNPJ do estabelecimento. Se ele já estiver cadastrado, use o registro existente.</small>
+              <input name="cnpj" maxlength="18" required>
+            </label>
+            <button class="button primary" type="submit">Salvar fornecedor</button>
+            <p class="message" role="status" hidden></p>
+          </form>
+        </details>
+        <section class="card" aria-labelledby="queue-title">
+          <header class="card-head"><h2 id="queue-title">Fila de compras</h2></header>
+          <div id="queue" aria-busy="true"><p class="empty">Carregando reposições…</p></div>
+        </section>
+      </aside>
+      <section id="request" class="stack" aria-label="Detalhes da reposição">
+        <p class="card empty">Selecione uma reposição para ver o andamento.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

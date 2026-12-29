@@ -1,0 +1,27 @@
+{
+  "nome": "Real Duas Rodas",
+  "detectar": "Empresa:\\s*REAL DUAS RODAS",
+  "colunas": {
+    "codigo": 0,
+    "descricao": 1,
+    "marca": 2,
+    "aplicacao": 3,
+    "preco_unitario": 9,
+    "quantidade": 10,
+    "preco_total": 11,
+    "impostos": 8
+  },
+  "termos": {
+    "fornecedor": "Empresa:\\s*(REAL DUAS RODAS)",
+    "frete": "Total Cota[çc][ãa]o\\s*\\n\\s*Mercadorias[^\\n]*\\n\\s*R\\$\\s*[\\d.,]+\\s+R\\$\\s*[\\d.,]+\\s+R\\$\\s*[\\d.,]+\\s+R\\$\\s*[\\d.,]+\\s+R\\$\\s*[\\d.,]+\\s+(R\\$\\s*[\\d.,]+)",
+    "condicoes_pagamento": "Pagamento:\\s*(Boleto\\s*\\(\\d+x\\)\\s*\\d+)"
+  },
+  "constantes": {
+    "preco_inclui_impostos": true
+  },
+  "juntar": [
+    "codigo",
+    "marca"
+  ],
+  "referencia_por_codigo": true
+}

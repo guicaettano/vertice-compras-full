@@ -1,0 +1,99 @@
+.buy.cycles {max-width:1280px}
+.buy.cycles .sky {padding:clamp(18px,2vw,28px);border-radius:22px}
+.buy.cycles .sky h1 {font-size:clamp(27px,3vw,39px)}
+.buy.cycles .sky button {margin-top:0}
+.cycles .sky p {font-size:13px}
+.cycles fieldset {min-width:0}
+.cycles .cycle-tools {padding:20px 0 0;scroll-margin-top:12px}
+.cycles .cycle-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(184px,100%),1fr));gap:12px;margin:14px 0;align-items:start}
+.cycles .cycle-block {padding:18px;border:1px solid #d4e6e6;background:#f7fafb;border-radius:14px;margin:12px 0;min-width:0}
+.cycles .cycle-block p {margin:6px 0}
+.cycles .pixme-explanation {max-width:34ch;white-space:normal;overflow-wrap:anywhere}
+.cycles .pixme-explanation p:not([role]) {margin:6px 0;padding:8px 10px;border-inline-start:3px solid #0a726a;background:#e5f4f1;color:#145650}
+.cycles footer {display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.cycles label {display:grid;gap:6px;min-width:0;font-weight:650;font-size:13px;color:#35535c;margin-top:6px}
+.cycles input:not([type=checkbox]),.cycles select {font-size:14px;font-weight:500;color:#112d38;background:#fff;border:1px solid #bccfd5;border-radius:10px;padding:9px 10px;width:100%;min-width:0;max-width:100%}
+.cycles input::file-selector-button {cursor:pointer;font-weight:700;color:#135762;margin-right:10px}
+.cycles :is(.cycle-check,a) {display:inline-flex;align-items:center;gap:10px;padding:8px 0;margin-right:14px}
+.cycles .cycle-check {cursor:pointer}
+.cycles input[type=checkbox] {width:16px;height:16px;flex-shrink:0;accent-color:#0a726a}
+.cycles summary {cursor:pointer;color:#135762;font-weight:750;padding:6px 0}
+.cycles :is(a,button,.cycle-check,summary,select,.scroll):focus-visible {outline:2px solid #0a726a;outline-offset:2px}
+.cycles .scroll {margin:14px 0;max-height:55vh;overflow:auto}
+.cycles th {position:sticky;top:0;z-index:1}
+.cycles td {padding-block:6px}
+.cycles tr:has([aria-pressed=true]) td {background:#d6f5ec}
+.cycles .mvp-nav {display:flex;gap:6px;flex-wrap:wrap}
+.cycles .mvp-nav button {padding:9px 14px;border-radius:12px;min-height:44px}
+.cycles .mvp-nav [aria-current] {background:#d6f5ec;color:#083930}
+.cycles .quote-table :is(th,td) {min-width:132px;white-space:normal}
+.cycles .quote-table td {vertical-align:top}
+.cycles .quote-table :is(th,td):nth-child(2) {width:1%;min-width:100px}
+.cycles .quote-table :is(thead,tbody) th:first-child {position:sticky;left:0;min-width:180px;z-index:2}
+.cycles .quote-table thead th:first-child {z-index:3}
+.cycles .quote-table tbody th:first-child {top:auto}
+.buy.cycles button.quote-cell {display:grid;gap:2px;text-align:left;white-space:normal;justify-items:start;width:100%;overflow-wrap:normal}
+.cycles .quote-cell + .quote-cell {border-top:1px solid #e6edef}
+.cycles .quote-cell span {font-size:11px;font-weight:500}
+.cycles .quote-cell .quote-best {color:#086846;font-weight:750}
+.cycles footer .go {margin-top:0}
+.cycles .sales-view > header {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cycles .sales-view > header button {margin:0}
+.cycles .sales-view .cycle-grid {margin:12px 0}
+.cycles .erp-sales-workspace {display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2.4fr);align-items:start;border:1px solid #d4e6e6;border-radius:14px;background:#f7fafb;overflow:hidden}
+.cycles .erp-sales-list {padding:4px;margin:0;list-style:none;max-height:520px;overflow:auto}
+.cycles .erp-sales-list li + li {border-top:1px solid #d4e6e6}
+.buy.cycles .erp-sales-list button {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px;border-radius:8px;text-align:left;white-space:normal;color:#112d38}
+.buy.cycles .erp-sales-list button[aria-pressed=true] {background:#d6f5ec;box-shadow:inset 3px 0 #0a726a}
+.buy.cycles .erp-sales-list button:focus-visible {outline-offset:-2px}
+.cycles .erp-sales-list small,.cycles .erp-sale-table small {display:block;color:#35535c;font-size:12px;font-weight:500}
+.cycles .erp-sale-list-value {text-align:right;flex-shrink:0}
+.cycles .erp-sale-detail {border-inline-start:1px solid #d4e6e6;padding:16px;min-width:0;background:#fff}
+.cycles .erp-sale-detail h4 {margin:0;font-size:20px}
+.cycles .erp-sale-detail h5 {margin:16px 0 8px;font-size:15px}
+.cycles .erp-sale-detail header p {margin:4px 0 0;color:#35535c;font-size:13px}
+.cycles .erp-sale-summary {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.cycles .erp-sale-summary > div {padding:10px 12px;border:1px solid #d4e6e6;border-radius:10px;background:#f7fafb;overflow-wrap:anywhere}
+.cycles .erp-sale-summary dt {color:#35535c;font-size:12px}
+.cycles .erp-sale-summary dd {margin:3px 0 0;font-size:17px;font-weight:750;color:#112d38}
+.cycles .erp-sale-table {overflow:auto;max-width:100%}
+.cycles .erp-sale-table table {width:100%;min-width:600px}
+.cycles .erp-sale-table :is(td,th) {white-space:nowrap}
+.cycles .erp-sale-table tbody th {width:34%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:720px) {
+  .cycles .erp-sales-workspace {grid-template-columns:minmax(0,1fr)}
+  .cycles .erp-sales-list {max-height:210px}
+  .cycles .erp-sale-detail {border-inline-start:0;border-block-start:1px solid #d4e6e6}
+}
+.cycles .sales-view footer span {min-width:88px;text-align:center}
+.buy.cycles [role=status]:not(:empty) {background:#e5f4f1;color:#145650}
+.cycles .cycle-metrics {display:flex;gap:12px 26px;flex-wrap:wrap;margin:0 0 14px;padding:0;list-style:none;color:#35535c;font-size:14px}
+.cycles .cycle-metrics strong {color:#112d38;font-size:17px}
+.cycles tbody th {position:static}
+.cycles tbody th:has(.product-button) {min-width:220px;white-space:normal;line-height:1.35}
+.cycles tbody th .product-button {padding:2px 0;text-align:left;white-space:normal}
+.cycles tbody th p {margin:3px 0}
+.cycles tr:has(.product-button[aria-pressed=true]) th {background:#d6f5ec}
+.cycles input.purchase-quantity {display:inline-block;width:98px;max-width:100%}
+.cycles .supplier-options {margin-top:12px}
+.cycles .supplier-options legend {font-size:13px;font-weight:750}
+.cycles .quote-table button.best-offer {background:#e2f7ec;color:#086846;border-radius:8px;padding-inline:8px}
+.cycles .quote-table .quote-best {color:#086846}
+.cycles .offer-details dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px 16px;margin:12px 0}
+.cycles .offer-details dl div {min-width:0}
+.cycles .offer-details dt {color:#35535c;font-size:12px;font-weight:750}
+.cycles .offer-details dd {margin:1px 0 0;font-size:14px}
+.cycles .supplier-result {display:flex;align-items:start;gap:12px;justify-content:space-between;border-bottom:1px solid #e6edef;padding:8px 0}
+.cycles .supplier-result details {min-width:0;flex:1}
+.cycles .supplier-result > a {flex-shrink:0;margin-right:0}
+.cycles .cycle-audit {margin:14px 12px}
+.buy.cycles button:disabled {opacity:.55;cursor:not-allowed}
+@media(max-width:540px) {
+  .cycles .supplier-result {flex-wrap:wrap}
+  .cycles .supplier-result details {flex-basis:100%}
+}
+.cycles .erp-tabs {display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid #d4e6e6}
+.cycles .erp-tabs button {min-height:44px;padding:8px 14px;border-radius:10px 10px 0 0}
+.cycles .erp-tabs [aria-selected=true] {color:#083930;background:#d6f5ec;box-shadow:inset 0 -2px #0a726a}
+.cycles .erp-source {margin:12px 0}
+.cycles .erp-panel-header {margin-top:12px}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.sessao-loja/
+cotacao.xlsx
+node_modules/
+.next/
+.cotacoes/
+.env.local
+
+# Local Netlify folder
+.netlify
+/.env.render.local

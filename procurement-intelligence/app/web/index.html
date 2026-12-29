@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142923">
+  <title>Cotações · Procurement Intelligence</title>
+  <link rel="stylesheet" href="/painel-assets/painel.css">
+  <script type="module" src="/painel-assets/painel.js"></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Procurement Intelligence, início">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#layers"></use></svg></span>
+        <span>Procurement<small>Intelligence</small></span>
+      </a>
+      <nav class="navigation" aria-label="Área de trabalho">
+        <button type="button" data-view="overview" aria-current="page"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#grid"></use></svg>Visão geral</button>
+        <button type="button" data-view="purchase"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#file"></use></svg>Lista de compra</button>
+        <button type="button" data-view="review"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#review"></use></svg>Revisão de pares<span id="nav-count" hidden></span></button>
+        <button type="button" data-view="manual"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#layers"></use></svg>Pares manuais</button>
+        <button type="button" data-view="application"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#layers"></use></svg>Por aplicação<span id="application-count" hidden></span></button>
+        <button type="button" data-view="offers"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#boxes"></use></svg>Ofertas</button>
+        <button type="button" data-view="graph"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#layers"></use></svg>Grafo de conhecimento</button>
+      </nav>
+      <a class="api-link" href="/docs"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#terminal"></use></svg>Swagger da API<svg aria-hidden="true"><use href="/painel-assets/icons.svg#arrow-out"></use></svg></a>
+    </aside>
+    <main id="conteudo">
+      <header class="topbar">
+        <span>Compras <svg aria-hidden="true"><use href="/painel-assets/icons.svg#chevron-right"></use></svg> <strong>Cotações</strong></span>
+        <div class="topbar-actions">
+          <a href="/reposicoes" class="button primary">Reposições</a>
+          <a href="/compra-rapida" class="button secondary">Compra rápida</a>
+          <a id="export" class="button secondary" hidden><svg aria-hidden="true"><use href="/painel-assets/icons.svg#download"></use></svg>Baixar Excel</a>
+        </div>
+      </header>
+      <div class="workspace">
+        <header class="page-heading">
+          <div>
+            <h1 id="page-title">Cotações</h1>
+            <p id="page-description">Compare os preços dos fornecedores e confira as equivalências.</p>
+          </div>
+          <button type="button" id="new-batch" class="button primary"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#plus"></use></svg>Nova cotação</button>
+        </header>
+        <div id="message" class="message" role="status" hidden></div>
+        <div id="batch-bar" class="batch-bar" hidden>
+          <label for="batch-picker">Lote de cotações</label>
+          <select id="batch-picker"></select>
+          <span class="badge" id="batch-status"></span>
+          <button type="button" class="button secondary" id="process" hidden>Processar lote</button>
+        </div>
+        <div id="content" aria-busy="true"><div class="loading" role="status">Carregando cotações…</div></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-heading">
+      <h2 id="dialog-title"></h2>
+      <button type="button" id="close-dialog" class="icon-button" aria-label="Fechar"><svg aria-hidden="true"><use href="/painel-assets/icons.svg#close"></use></svg></button>
+    </header>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
+

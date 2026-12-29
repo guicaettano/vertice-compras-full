@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142923">
+  <title>Compra rápida · Procurement Intelligence</title>
+  <link rel="stylesheet" href="/painel-assets/painel.css">
+  <script type="module" src="/painel-assets/compra-rapida.js"></script>
+  <style>
+    .workspace { max-width: 1100px; }
+    .input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .fields { display: grid; gap: 14px; padding: 17px; align-content: start; }
+    .field small { color: var(--muted); font-weight: 500; line-height: 1.5; }
+    input[type=file] { width: 100%; font-size: 13px; }
+    .supplier-fields { display: grid; gap: 12px; overflow-wrap: anywhere; }
+    .actions, .report-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .actions .message { flex: 1 1 240px; margin: 0; }
+    .report-heading { margin-top: 25px; }
+    .report-heading h2 { font-size: 23px; letter-spacing: -.035em; }
+    #report-body { display: grid; gap: 14px; overflow-wrap: anywhere; }
+    #report-body ul { margin: 0; padding-left: 20px; }
+    #report-body li + li { margin-top: 5px; }
+    .supplier-table table { min-width: 570px; }
+    .supplier-table td:nth-child(2) { width: 32%; }
+    @media (max-width: 680px) {
+      .input-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .page-heading, form, #print-report { display: none; }
+      .workspace { max-width: none; padding: 0; }
+      .report-heading { margin-top: 0; }
+      .table-scroll { overflow: visible; }
+      #report-body { display: block; }
+      #report-body .card { margin-bottom: 12px; }
+      .supplier-table table { min-width: 0; }
+      .card-head { break-after: avoid; }
+      tr, li { break-inside: avoid; }
+      td, th { padding: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
+  <header class="topbar">
+    <span><strong>Procurement Intelligence</strong></span>
+    <a class="text-button" href="/">Painel de cotações</a>
+  </header>
+  <main class="workspace" id="conteudo">
+    <header class="page-heading">
+      <div>
+        <h1>Compra rápida</h1>
+        <p>Envie o pedido e as cotações para gerar um relatório de compra por fornecedor.</p>
+      </div>
+    </header>
+    <form id="purchase-form">
+      <div class="input-grid">
+        <section class="card" aria-labelledby="request-title">
+          <header class="card-head"><h2 id="request-title">Pedido</h2></header>
+          <div class="fields">
+            <label class="field">
+              PDF pesquisável
+              <input id="request-pdf" name="pedido_pdf" type="file" accept=".pdf,application/pdf">
+            </label>
+            <label class="field">
+              Ou cole a lista de peças
+              <small>Uma peça por linha, com a quantidade antes da descrição.</small>
+              <textarea id="request-text" name="pedido" rows="5" placeholder="02 Cabo de vela Uno Bosch F00099C058"></textarea>
+            </label>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="quotes-title">
+          <header class="card-head"><h2 id="quotes-title">Cotações</h2></header>
+          <div class="fields">
+            <label class="field">
+              PDFs dos fornecedores
+              <small>Selecione até 10 arquivos e informe o fornecedor de cada um.</small>
+              <input id="quote-files" name="cotacoes" type="file" accept=".pdf,application/pdf" multiple required>
+            </label>
+            <div class="supplier-fields" id="supplier-fields"></div>
+          </div>
+        </section>
+      </div>
+      <div class="actions">
+        <button class="button primary" type="submit">Gerar relatório</button>
+        <p class="message" id="purchase-status" role="status" aria-live="polite" hidden></p>
+      </div>
+    </form>
+    <section id="report" aria-labelledby="report-title" hidden>
+      <header class="report-heading">
+        <h2 id="report-title" tabindex="-1">Relatório de compra</h2>
+        <button class="button secondary" id="print-report" type="button">Imprimir ou salvar PDF</button>
+      </header>
+      <div id="report-body"></div>
+    </section>
+  </main>
+</body>
+</html>

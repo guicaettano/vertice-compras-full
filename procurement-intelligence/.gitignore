@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.verify-deps/
+.env
+.erp-local.json
+data/*.db*
+data/raw/*
+data/processed/*
+data/models/*
+!data/**/.gitkeep
+

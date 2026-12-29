@@ -1,0 +1,37 @@
+{
+  "nome": "Pellegrino",
+  "detectar": "Companhia Brasileira de Distribui[cç][aã]o",
+  "colunas": {
+    "codigo": 1,
+    "referencia": 2,
+    "marca": 3,
+    "descricao": 4,
+    "aplicacao": 5,
+    "unidade": 6,
+    "quantidade": 7,
+    "quantidade_disponivel": 8,
+    "preco_unitario": 9
+  },
+  "cabecalho": false,
+  "limites_x": [
+    28,
+    48.189,
+    73.701,
+    144.567,
+    187.086,
+    334.488,
+    459.212,
+    476.22,
+    498.897,
+    530.078,
+    567
+  ],
+  "termos": {
+    "fornecedor": "(Companhia Brasileira de Distribui[cç][aã]o)",
+    "cnpj_fornecedor": "(?:^|\\n)\\s*CNPJ:\\s*(\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2})",
+    "data_cotacao": "(\\d{2}/\\d{2}/\\d{4})\\s+\\d{2}:\\d{2}\\s+\\d{2}/\\d{2}/\\d{4}",
+    "validade": "\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}\\s+(\\d{2}/\\d{2}/\\d{4})",
+    "condicoes_pagamento": "Condi[çc][ãa]o de Pagamento\\s*\\n\\s*([0-9/]+\\s+DD)",
+    "impostos": "(ICMS RETIDO:\\s*R\\$\\s*[\\d.,]+)"
+  }
+}
