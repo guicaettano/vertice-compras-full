@@ -6,7 +6,6 @@ import re
 
 from app.ingestion.pdf_extractor import Extracted
 from app.ingestion.stock_tables import read_table
-from app.matching.application_matcher import fitments, part_type
 from app.matching.matcher_orchestrator import AUTO, assess
 from app.matching.rule_matcher import identifiers
 from app.models.schemas import ItemData, RawItem, Terms
@@ -14,7 +13,7 @@ from app.normalization.attribute_extractor import extract_attributes
 from app.normalization.price_parser import parse_price
 from app.normalization.text_normalizer import normalize
 from app.pricing.price_comparator import as_offer, compare
-from app.pricing.quick_purchase import MAX_OFFERS, POSITION_WORDS, reference_keys
+from app.pricing.quick_purchase import MAX_OFFERS, reference_keys
 
 TABLE_COLUMNS = {
     "sku": "codigo", "sku_fornecedor": "codigo", "preco": "preco_unitario",
@@ -87,21 +86,10 @@ def identity_issue(left: ItemData, right: ItemData) -> str | None:
     shared = set(identifiers(left, right)) & {"ean_gtin", "referencia"}
     if not shared:
         return "Confirme a identidade de todas as ofertas por EAN ou marca e referência."
-    families = [part_type(item.original.descricao) for item in (left, right)]
-    applications = [set(fitments(item.original.aplicacao or item.original.descricao)) for item in (left, right)]
-    if all(families) and families[0] != families[1]:
-        return "A família de peça diverge entre as ofertas."
-    if any(applications) and applications[0] != applications[1]:
-        return "Confira as aplicações descritas nas ofertas."
-    declared = [normalize(item.original.aplicacao or "") for item in (left, right)]
-    if not any(applications) and all(declared) and declared[0] != declared[1]:
-        return "Confira as aplicações descritas nas ofertas."
-    positions = [{POSITION_WORDS.get(word, word) for word in item.descricao_normalizada.split()}
-                 for item in (left, right)]
-    if any(positions[0] & axis != positions[1] & axis for axis in (
-        {"dianteiro", "traseiro"}, {"esquerdo", "direito"},
-    )):
-        return "Confira a posição e o lado descritos nas ofertas."
+    # Marca+referência (ou EAN) idênticos provam a identidade da peça.
+    # Família, aplicação e posição são extraídas da descrição, que varia
+    # entre fornecedores (truncada, abreviada); divergência aí é ruído de
+    # texto, não de peça, e não bloqueia quando o identificador coincide.
     result = assess(left, right)
     if result["status"] != AUTO:
         return result["justificativa"] + "."
